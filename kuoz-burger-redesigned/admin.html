@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuoz Burger - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-box">
+            <div class="login-logo">
+                <span class="ll-k">K</span>
+                <span class="ll-z">Z</span>
+            </div>
+            <h2 class="login-title">لوحة التحكم</h2>
+            <p class="login-subtitle">Kuoz Burger Admin</p>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="login-email">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" required placeholder="admin@kuoz.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">كلمة المرور</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-login">
+                    <span>تسجيل الدخول</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                </button>
+            </form>
+
+            <p class="login-hint">افتراضي: admin@kuoz.com / admin123</p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span class="sl-k">K</span>
+                    <span class="sl-z">Z</span>
+                </div>
+                <div class="sidebar-brand">
+                    <span class="sb-name">KUOZ</span>
+                    <span class="sb-sub">ADMIN</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="overview">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>نظرة عامة</span>
+                </button>
+                <button class="nav-item" data-tab="products">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    <span>المنتجات</span>
+                </button>
+                <button class="nav-item" data-tab="categories">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <line x1="3" y1="6" x2="3.01" y2="6"/>
+                        <line x1="3" y1="12" x2="3.01" y2="12"/>
+                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    <span>التصنيفات</span>
+                </button>
+                <button class="nav-item" data-tab="offers">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span>العروض</span>
+                </button>
+                <button class="nav-item" data-tab="appearance">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 6.34L2.1 2.1m17.8 17.8l-4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.24-4.24l-4.24 4.24M6.34 6.34l-4.24-4.24"/>
+                    </svg>
+                    <span>المظهر</span>
+                </button>
+                <button class="nav-item" data-tab="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                    <span>الإعدادات</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <div class="admin-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="admin-details">
+                        <span class="admin-name" id="admin-name">Admin</span>
+                        <span class="admin-role">مدير</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="btn-logout">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <h1 class="page-title" id="page-title">نظرة عامة</h1>
+                <div class="topbar-actions">
+                    <a href="index.html" class="btn-view-site" target="_blank">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                        عرض الموقع
+                    </a>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="admin-content" id="admin-content">
+                <!-- Overview Tab -->
+                <div class="tab-content active" id="tab-overview">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(227, 28, 37, 0.1); color: var(--color-red);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                    <path d="M16 10a4 4 0 01-8 0"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-products">0</span>
+                                <span class="stat-label">إجمالي المنتجات</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(255, 107, 53, 0.1); color: var(--color-orange-glow);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-offers">0</span>
+                                <span class="stat-label">العروض النشطة</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(76, 175, 80, 0.1); color: #4CAF50;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="8" y1="6" x2="21" y2="6"/>
+                                    <line x1="8" y1="12" x2="21" y2="12"/>
+                                    <line x1="8" y1="18" x2="21" y2="18"/>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"/>
+                                    <line x1="3" y1="12" x2="3.01" y2="12"/>
+                                    <line x1="3" y1="18" x2="3.01" y2="18"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-categories">7</span>
+                                <span class="stat-label">التصنيفات</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(33, 150, 243, 0.1); color: #2196F3;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="12"/>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-status">نشط</span>
+                                <span class="stat-label">حالة الموقع</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-sections">
+                        <div class="section-card">
+                            <h3 class="section-card-title">توزيع المنتجات</h3>
+                            <div class="category-distribution" id="category-distribution"></div>
+                        </div>
+                        <div class="section-card">
+                            <h3 class="section-card-title">آخر المنتجات المضافة</h3>
+                            <div class="recent-products" id="recent-products"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div class="tab-content" id="tab-products">
+                    <div class="section-header-bar">
+                        <div class="search-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                            <input type="text" id="admin-search" placeholder="بحث عن منتج...">
+                        </div>
+                        <button class="btn-add-product" id="btn-add-product">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            إضافة منتج
+                        </button>
+                    </div>
+
+                    <div class="products-table-wrapper">
+                        <table class="products-table">
+                            <thead>
+                                <tr>
+                                    <th>المنتج</th>
+                                    <th>التصنيف</th>
+                                    <th>السعر</th>
+                                    <th>الحالة</th>
+                                    <th>عرض</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Categories Tab -->
+                <div class="tab-content" id="tab-categories">
+                    <div class="categories-grid" id="admin-categories-grid"></div>
+                </div>
+
+                <!-- Offers Tab -->
+                <div class="tab-content" id="tab-offers">
+                    <div class="section-header-bar">
+                        <p class="section-desc">إدارة العروض الخاصة والمحدودة الوقت</p>
+                        <button class="btn-add-product" id="btn-add-offer">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            إضافة عرض
+                        </button>
+                    </div>
+                    <div class="offers-list" id="admin-offers-list"></div>
+                </div>
+
+                <!-- Appearance Tab -->
+                <div class="tab-content" id="tab-appearance">
+                    <div class="appearance-grid">
+                        <div class="appearance-card">
+                            <h3 class="appearance-title">الألوان</h3>
+                            <div class="color-presets">
+                                <div class="color-preset active" data-preset="default">
+                                    <div class="preset-colors">
+                                        <span style="background: #0a0a0a;"></span>
+                                        <span style="background: #e31c25;"></span>
+                                        <span style="background: #ffffff;"></span>
+                                    </div>
+                                    <span class="preset-name">افتراضي</span>
+                                </div>
+                            </div>
+                            <div class="color-inputs">
+                                <div class="color-input-group">
+                                    <label>اللون الأساسي (أحمر)</label>
+                                    <input type="color" id="color-primary" value="#e31c25">
+                                </div>
+                                <div class="color-input-group">
+                                    <label>لون الخلفية</label>
+                                    <input type="color" id="color-bg" value="#0a0a0a">
+                                </div>
+                                <div class="color-input-group">
+                                    <label>لون النص</label>
+                                    <input type="color" id="color-text" value="#ffffff">
+                                </div>
+                            </div>
+                            <button class="btn-save" id="btn-save-colors">حفظ الألوان</button>
+                        </div>
+
+                        <div class="appearance-card">
+                            <h3 class="appearance-title">الشعار</h3>
+                            <div class="logo-upload">
+                                <div class="logo-preview" id="logo-preview">
+                                    <span class="logo-preview-text">KUOZ</span>
+                                </div>
+                                <input type="file" id="logo-file" accept="image/*" hidden>
+                                <button class="btn-upload" onclick="document.getElementById('logo-file').click()">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    رفع شعار جديد
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="appearance-card">
+                            <h3 class="appearance-title">الخلفية</h3>
+                            <div class="bg-options">
+                                <div class="bg-option active" data-bg="dark">
+                                    <div class="bg-preview" style="background: #0a0a0a;"></div>
+                                    <span>داكن</span>
+                                </div>
+                                <div class="bg-option" data-bg="gradient">
+                                    <div class="bg-preview" style="background: linear-gradient(135deg, #1a1a2e, #0a0a0a);"></div>
+                                    <span>تدرج</span>
+                                </div>
+                                <div class="bg-option" data-bg="pattern">
+                                    <div class="bg-preview" style="background: #0a0a0a;"></div>
+                                    <span>نمط</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content" id="tab-settings">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3 class="settings-title">معلومات المطعم</h3>
+                            <div class="form-group">
+                                <label>اسم المطعم</label>
+                                <input type="text" id="setting-name" value="Kuoz Burger">
+                            </div>
+                            <div class="form-group">
+                                <label>رقم الواتساب</label>
+                                <input type="text" id="setting-phone" placeholder="964XXXXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label>العنوان</label>
+                                <input type="text" id="setting-address" placeholder="عنوان المطعم">
+                            </div>
+                            <button class="btn-save" id="btn-save-info">حفظ المعلومات</button>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3 class="settings-title">حساب المدير</h3>
+                            <div class="form-group">
+                                <label>البريد الإلكتروني</label>
+                                <input type="email" id="setting-email" value="admin@kuoz.com">
+                            </div>
+                            <div class="form-group">
+                                <label>كلمة المرور الجديدة</label>
+                                <input type="password" id="setting-password" placeholder="اترك فارغاً إذا لم ترد التغيير">
+                            </div>
+                            <button class="btn-save" id="btn-save-account">حفظ التغييرات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal (Add/Edit) -->
+    <div class="admin-modal-overlay" id="admin-modal-overlay"></div>
+    <div class="admin-modal" id="product-modal-admin">
+        <div class="admin-modal-header">
+            <h3 id="modal-title">إضافة منتج</h3>
+            <button class="admin-modal-close" id="admin-modal-close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="admin-modal-body">
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم (عربي) *</label>
+                        <input type="text" id="product-name-ar" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الاسم (إنجليزي) *</label>
+                        <input type="text" id="product-name-en" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="product-desc" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التصنيف *</label>
+                        <select id="product-category" required>
+                            <option value="burger">بركر</option>
+                            <option value="pizza">بيتزا</option>
+                            <option value="sandwich">ساندويش</option>
+                            <option value="rizo">ريزو</option>
+                            <option value="zinger">زنكر</option>
+                            <option value="saj">صاج</option>
+                            <option value="drinks">مشروبات</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (د.ع) *</label>
+                        <input type="number" id="product-price" required min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>المكونات (مفصولة بفاصلة)</label>
+                    <input type="text" id="product-ingredients" placeholder="لحم، جبنة، خس، طماطم">
+                </div>
+                <div class="form-group">
+                    <label>صورة المنتج</label>
+                    <div class="image-upload-area" id="image-upload-area">
+                        <input type="file" id="product-image" accept="image/*" hidden>
+                        <div class="upload-placeholder">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                            <span>اضغط لرفع صورة أو اسحبها هنا</span>
+                        </div>
+                        <img id="image-preview" class="image-preview" style="display: none;">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="product-offer">
+                            <span class="checkmark"></span>
+                            عرض خاص
+                        </label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="product-active" checked>
+                            <span class="checkmark"></span>
+                            نشط
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel-product">إلغاء</button>
+                    <button type="submit" class="btn-save-modal">حفظ المنتج</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="admin-toast-container" id="admin-toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
